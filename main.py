@@ -1,29 +1,24 @@
-from contextlib import asynccontextmanager
-
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 import uvicorn
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
-from sqlalchemy import text
+from fastapi import FastAPI
 
-from database import engine
 import models
-from routers import user
+from database import engine
+from routers import book, loan
 
-
-# Tabellen anlegen (falls noch nicht vorhanden)
 models.Base.metadata.create_all(bind=engine)
-
 
 app = FastAPI(
     title="Bibliothek API",
     description="Bibliothek API",
     version="1.0.0",
 )
-app.include_router(user.router)
+app.include_router(book.router)
+app.include_router(loan.router)
 
 
 @app.get("/")

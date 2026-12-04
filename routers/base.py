@@ -1,13 +1,18 @@
 import os
+from datetime import datetime, timezone
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
-import models
+
 
 def sanitize_name(name: str, fallback: str = "unnamed") -> str:
     name = os.path.basename(name.replace("\\", "/").strip())
     name = name.replace("..", "_")
     return name or fallback
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 class BaseAPI:
@@ -18,5 +23,3 @@ class BaseAPI:
                                                         f"'{model.__tablename__}' mit ID '{item_id}' "
                                                         f"nicht gefunden")
         return item
-
-
